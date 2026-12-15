@@ -47,14 +47,27 @@ const formThanks = document.getElementById("formThanks");
 const submitBtn = document.getElementById("submitBtn");
 const submitText = submitBtn.querySelector(".submit-text");
 const websiteLinkField = document.getElementById("websiteLinkField");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Mouse/trackpad devices get the cursor placed in the first field. Touch phones
+// don't: focusing a field there can pop up the on-screen keyboard, which covers
+// the bottom of the form.
+const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+// Bring the panel's top into view with one instant jump, and only if it is off
+// screen. No smooth-scroll animation, so nothing keeps moving the page while the
+// visitor is scrolling down to the submit button.
+function revealPanelTop() {
+  const top = samplePanel.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * 0.6) {
+    window.scrollTo({ top: window.scrollY + top - 16, behavior: "instant" });
+  }
+}
 
 function openSamplePanel() {
   samplePanel.hidden = false;
   sampleToggle.setAttribute("aria-expanded", "true");
-  samplePanel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-  const first = sampleForm.hidden ? formThanks : document.getElementById("f-name");
-  setTimeout(() => first.focus({ preventScroll: true }), reduceMotion ? 0 : 350);
+  revealPanelTop();
+  if (sampleForm.hidden) formThanks.focus({ preventScroll: true });
+  else if (hasMouse) document.getElementById("f-name").focus({ preventScroll: true });
 }
 
 function closeSamplePanel() {
@@ -130,7 +143,7 @@ sampleForm.addEventListener("submit", async (e) => {
     samplePanel.querySelectorAll(".sample-head h3, .sample-head p").forEach((el) => (el.hidden = true));
     formThanks.hidden = false;
     formThanks.focus({ preventScroll: true });
-    samplePanel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    revealPanelTop();
   } catch (err) {
     showFormError(
       'Sorry, your form could not be sent. Please try again, or email me at ' +

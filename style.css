@@ -278,6 +278,7 @@ a.tile:hover .arrow { background: var(--ink); color: var(--tile); }
 
 /* ===== Work with me ===== */
 .contact {
+  overflow: visible; /* let the tile grow with the open form; never clip it */
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: 24px;
@@ -420,7 +421,7 @@ a.tile:hover .arrow { background: var(--ink); color: var(--tile); }
   cursor: pointer;
   transition: background 0.25s ease, transform 0.25s ease, opacity 0.2s ease;
 }
-.submit-btn:hover { background: var(--ink); transform: translateY(-2px); }
+.submit-btn:hover { background: var(--ink); color: var(--tile); transform: translateY(-2px); }
 .submit-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 .sample-btn:focus-visible, .submit-btn:focus-visible, .sample-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
