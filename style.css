@@ -61,7 +61,8 @@ a { color: inherit; text-decoration: none; }
     "intro    intro    hello   work"
     "s1       s2       s3      process"
     "creds    projects projects process"
-    "stack    stack    quote   quote";
+    "stack    stack    quote   quote"
+    "contact  contact  contact contact";
 }
 
 .intro    { grid-area: intro; }
@@ -78,6 +79,7 @@ a { color: inherit; text-decoration: none; }
 .projects { grid-area: projects; }
 .stack    { grid-area: stack; }
 .quote    { grid-area: quote; }
+.contact  { grid-area: contact; }
 
 /* ===== Tile base ===== */
 .tile {
@@ -274,6 +276,47 @@ a.tile:hover .arrow { background: var(--ink); color: var(--tile); }
 .quote { justify-content: center; background: var(--tile-2); }
 .quote p { font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.25; }
 
+/* ===== Work with me ===== */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+}
+.contact-intro { display: flex; flex-direction: column; gap: 10px; }
+.contact h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1; color: var(--accent); }
+.contact p { font-size: 13.5px; max-width: 42ch; }
+
+.contact-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.cbtn {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-height: 72px;
+  padding: 14px 56px 14px 18px;
+  border-radius: 14px;
+  background: var(--tile-2);
+  border: 1px solid var(--line);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.cbtn-name { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+.cbtn-detail { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; transition: color 0.25s ease; }
+.cbtn-arrow {
+  position: absolute; right: 14px; top: 50%; margin-top: -16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 14px;
+}
+.cbtn:hover { transform: translateY(-2px); background: var(--ink); color: var(--tile); }
+.cbtn:hover .cbtn-detail { color: var(--tile); }
+.cbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.cbtn-primary { background: var(--accent); border-color: var(--accent); color: #fff8ef; }
+.cbtn-primary .cbtn-detail { color: rgba(255, 248, 239, 0.8); }
+.cbtn-primary .cbtn-arrow { border-color: rgba(255, 248, 239, 0.4); }
+.cbtn-primary:hover { background: #fff8ef; color: var(--accent); border-color: #fff8ef; }
+.cbtn-primary:hover .cbtn-detail { color: var(--accent); }
+
 /* ===== Footer ===== */
 footer {
   display: flex; justify-content: space-between;
@@ -295,8 +338,10 @@ footer {
       "creds    process"
       "projects projects"
       "stack    stack"
-      "quote    quote";
+      "quote    quote"
+      "contact  contact";
   }
+  .contact { grid-template-columns: 1fr; }
 }
 
 /* ===== Mobile ===== */
@@ -307,10 +352,13 @@ footer {
     grid-template-columns: 1fr;
     grid-template-areas:
       "intro" "mono" "status" "toggle" "hello" "work"
-      "s1" "s2" "s3" "process" "creds" "projects" "stack" "quote";
+      "s1" "s2" "s3" "process" "creds" "projects" "stack" "quote" "contact";
   }
   .thumbs { grid-template-columns: 1fr 1fr; }
   .t3 { grid-column: span 2; }
+  .contact { padding: 20px; }
+  .contact h2 { font-size: 34px; }
+  .contact-buttons { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
