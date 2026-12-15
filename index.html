@@ -150,6 +150,10 @@
           <span class="label">Contact</span>
           <h2>Work with me</h2>
           <p>Want a website or an AI agent for your business? Message me and I will make you a free sample first.</p>
+          <button class="sample-btn" id="sampleToggle" type="button" aria-expanded="false" aria-controls="samplePanel">
+            <span>Start with a free sample</span>
+            <span class="sample-btn-icon" aria-hidden="true">↓</span>
+          </button>
         </div>
         <div class="contact-buttons">
           <a class="cbtn cbtn-primary" href="mailto:smehdiakhtari@gmail.com">
@@ -172,6 +176,103 @@
             <span class="cbtn-detail">/in/mahdiakhtari</span>
             <span class="cbtn-arrow" aria-hidden="true">↗</span>
           </a>
+        </div>
+
+        <!-- Free sample intake form (opens in place) -->
+        <div class="sample-panel" id="samplePanel" hidden>
+          <div class="sample-head">
+            <div>
+              <span class="label">Free sample request</span>
+              <h3>Tell me about your business</h3>
+              <p>A few quick questions so I can make a sample that fits. Fields marked * are required.</p>
+            </div>
+            <button class="sample-close" id="sampleClose" type="button" aria-label="Close the form">×</button>
+          </div>
+
+          <form class="sample-form" id="sampleForm" novalidate>
+            <input type="hidden" name="_subject" value="New free sample request from the website" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Your name *</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="f-business">Business name</label>
+                <input id="f-business" name="business_name" type="text" autocomplete="organization" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-phone">Phone</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+              </div>
+              <div class="field">
+                <label for="f-email">Email *</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-kind">What kind of business is it?</label>
+              <input id="f-kind" name="kind_of_business" type="text" placeholder="e.g. bakery, cleaning, hair salon" />
+            </div>
+
+            <fieldset class="field">
+              <legend>Do you have a website?</legend>
+              <div class="choices choices-2">
+                <label class="choice"><input type="radio" name="has_website" value="Yes" /> Yes</label>
+                <label class="choice"><input type="radio" name="has_website" value="No" /> No</label>
+              </div>
+            </fieldset>
+
+            <div class="field" id="websiteLinkField" hidden>
+              <label for="f-website">Website link</label>
+              <input id="f-website" name="website_link" type="text" inputmode="url" autocomplete="url" placeholder="e.g. mybusiness.com" />
+            </div>
+
+            <fieldset class="field">
+              <legend>What do you need? <span class="hint">Choose any that apply</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="needs" value="New website" /> New website</label>
+                <label class="choice"><input type="checkbox" name="needs" value="AI chatbot or support agent" /> AI chatbot or support agent</label>
+                <label class="choice"><input type="checkbox" name="needs" value="Online booking" /> Online booking</label>
+                <label class="choice"><input type="checkbox" name="needs" value="Social media content" /> Social media content</label>
+                <label class="choice"><input type="checkbox" name="needs" value="Better Google presence" /> Better Google presence</label>
+                <label class="choice"><input type="checkbox" name="needs" value="Not sure yet" /> Not sure yet</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="f-problem">What is your biggest business problem right now?</label>
+              <textarea id="f-problem" name="biggest_problem" rows="4"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="f-reach">How do customers reach you today?</label>
+              <input id="f-reach" name="how_customers_reach_you" type="text" placeholder="e.g. phone calls, Instagram, walk-ins, word of mouth" />
+            </div>
+
+            <div class="field">
+              <label for="f-else">Anything else?</label>
+              <textarea id="f-else" name="anything_else" rows="3"></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <button class="submit-btn" id="submitBtn" type="submit">
+              <span class="submit-text">Send my request</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <div class="form-thanks" id="formThanks" role="status" tabindex="-1" hidden>
+            <span class="thanks-mark" aria-hidden="true">✓</span>
+            <p>Thank you, I received your form. I will reply within one business day.</p>
+          </div>
         </div>
       </section>
 
