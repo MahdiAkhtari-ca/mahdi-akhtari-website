@@ -11,8 +11,8 @@
   --line: rgba(43, 36, 32, 0.12);
   --radius: 18px;
   --gap: 10px;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "Vazirmatn", sans-serif;
+  --serif: "Vazirmatn", sans-serif;
 }
 
 html[data-theme="dark"] {
