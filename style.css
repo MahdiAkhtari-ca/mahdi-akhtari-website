@@ -189,6 +189,15 @@ a.tile:hover .arrow { background: var(--ink); color: var(--tile); }
     var(--tile-2);
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.monogram .photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 .mono-mark {
   font-family: var(--serif);
