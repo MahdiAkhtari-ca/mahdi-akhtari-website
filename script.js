@@ -127,14 +127,29 @@ sampleForm.addEventListener("submit", async (e) => {
     payload[key] = data.getAll(key).map((v) => String(v).trim()).filter(Boolean).join(", ");
   }
 
+  // FormSubmit delivery settings: subject names the sender, replies go to them,
+  // and the honeypot field is a browser-side trap, not data worth sending
+  payload._subject = "New website request from " + (payload.name || "the website");
+  payload._template = "table";
+  if (payload.email) payload._replyto = payload.email;
+  delete payload._honey;
+
   submitBtn.disabled = true;
   submitText.textContent = "Sending…";
+
+  // FormSubmit can stall without ever answering (an address that has not been
+  // activated yet is one known case). Cap the wait so the visitor gets the
+  // error message with the direct email fallback instead of a button stuck
+  // on "Sending…" forever.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
 
   try {
     const res = await fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
     const result = await res.json().catch(() => ({}));
     if (!res.ok || String(result.success) !== "true") throw new Error(result.message || "Send failed");
@@ -150,6 +165,7 @@ sampleForm.addEventListener("submit", async (e) => {
       '<a href="mailto:smehdiakhtari@gmail.com">smehdiakhtari@gmail.com</a>.'
     );
   } finally {
+    clearTimeout(timeout);
     submitBtn.disabled = false;
     submitText.textContent = "Send my request";
   }
